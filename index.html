@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroPro - Entreprise Agricole</title>
+  <link rel="icon" href="image/favicon.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f8f9fa;
+      scroll-behavior: smooth;
+    }
+
+    .navbar { background-color: #2b7a0b; transition: background-color 0.3s ease; }
+    .navbar.scrolled { background-color: #1f5a07; }
+    .navbar-brand { color: #fff !important; font-weight: bold; letter-spacing: 1px; }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+      color: white;
+      padding: 140px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 { font-size: 3rem; font-weight: 700; animation: fadeInDown 1.5s; }
+    .hero p { animation: fadeInUp 1.5s; }
+
+    section { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    #activites { background: linear-gradient(to bottom right, #f8fff2, #e8f5e9); }
+    .activity-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .activity-card:hover { transform: translateY(-10px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+    .activity-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-bottom: 3px solid #2b7a0b;
+    }
+    .activity-card h5 { color: #2b7a0b; font-weight: 600; margin-top: 15px; }
+    .activity-card p { color: #555; font-size: 15px; padding: 0 15px 15px; }
+
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25D366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      z-index: 1000;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+    .whatsapp-btn:hover { transform: scale(1.1); }
+
+    #backToTop {
+      position: fixed;
+      bottom: 100px;
+      right: 25px;
+      background-color: #2b7a0b;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      cursor: pointer;
+      z-index: 1000;
+      transition: background-color 0.3s ease;
+    }
+
+    footer {
+      background-color: #2b7a0b;
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Navbar AgroPro */
+.agro-navbar {
+  background: rgba(0, 100, 0, 0.9);
+  backdrop-filter: blur(5px);
+}
+
+/* Bouton menu */
+.agro-btn {
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-weight: 600;
+}
+
+/* Dropdown animation */
+.agro-dropdown {
+  border-radius: 15px;
+  animation: fadeSlide 0.3s ease-in-out;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dropdown hover */
+.dropdown-item:hover {
+  background-color: #198754;
+  color: #fff;
+}
+  </style>
+</head>
+
+<body>
+
+<!-- 🔹 Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top agro-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">🌾 AgroPro</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+
+        <!-- Bouton Menu -->
+        <li class="nav-item dropdown">
+          <a class="btn btn-success dropdown-toggle agro-btn"
+             href="#"
+             id="navbarDropdown"
+             role="button"
+             data-bs-toggle="dropdown"
+             aria-expanded="false">
+            ☰ Menu AgroPro
+          </a>
+
+          <ul class="dropdown-menu dropdown-menu-end shadow agro-dropdown">
+            <li><a class="dropdown-item" href="#apropos">ℹ️ À propos</a></li>
+            <li><a class="dropdown-item" href="#activites">🌱 Activités</a></li>
+            <li><a class="dropdown-item" href="#emploi">👨‍🌾 Emploi</a></li>
+            <li><a class="dropdown-item" href="#contact">📞 Contact</a></li>
+
+            <li><hr class="dropdown-divider"></li>
+
+            <li><a class="dropdown-item" href="innovation.html">💡 Innovation</a></li>
+            <li><a class="dropdown-item" href="equipement.html">🚜 Équipement</a></li>
+            <li><a class="dropdown-item" href="publication.html">📰 Publication</a></li>
+            <li><a class="dropdown-item" href="entreprise.html">🏢 Entreprise</a></li>
+            <li><a class="dropdown-item" href="membre.html">👥 Membres</a></li>
+          </ul>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- 🔹 Hero -->
+<section class="hero">
+  <h1 style="color: #25D366;">Bienvenue chez AgroPro</h1>
+  <p class="lead" style="color: #25D366;">Nous cultivons un avenir durable à travers l’agriculture moderne.</p>
+</section>
+
+<!-- 🔹 Nos Activités -->
+<section id="activites" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">🌿 Nos Activités</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="activity-card">
+          <img src="image/cereales.jpg" alt="Production de Céréales">
+          <h5 class="mt-3">Production de Céréales</h5>
+          <p>Nous cultivons des céréales de qualité supérieure, favorisant la sécurité alimentaire locale et la durabilité agricole.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="activity-card">
+          <img src="image/cool.jpg" alt="Culture Maraîchère">
+          <h5 class="mt-3">Culture Maraîchère</h5>
+          <p>Nos cultures maraîchères fournissent des produits frais et sains, respectueux de l’environnement et de la santé.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="activity-card">
+          <img src="image/transformation.jpg" alt="Élevage et Transformation">
+          <h5 class="mt-3">Élevage et Transformation</h5>
+          <p>Nous assurons l’élevage et la transformation agroalimentaire pour valoriser les produits du terroir sénégalais.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 🔹 Formulaire d’emploi -->
+<section id="emploi" class="container py-5">
+  <h2  class="text-center fw-bold mb-4" style="color: #25D366;">Campagne non disponible actuellement .visiter la page publication pour ne pas rater les offres de l'entreprise</h2>
+  <h2 class="text-center fw-bold mb-4">Demande d’Emploi</h2>
+  <form id="formEmploi" class="row g-3">
+    <div class="col-md-6"><label class="form-label">Nom complet</label><input type="text" id="nom" class="form-control" required></div>
+    <div class="col-md-6"><label class="form-label">Email</label><input type="email" id="email" class="form-control" required></div>
+    <div class="col-md-6"><label class="form-label">Téléphone</label><input type="tel" id="tel" class="form-control" required></div>
+    <div class="col-md-6"><label class="form-label">Poste souhaité</label><input type="text" id="poste" class="form-control" required></div>
+    <div class="col-12"><label class="form-label">Lettre de motivation</label><textarea id="motivation" class="form-control" rows="5" required></textarea></div>
+    <div class="col-12 text-center"><button type="submit" class="btn btn-success btn-lg">Envoyer la demande</button></div>
+  </form>
+</section>
+
+<!-- 🔹 Carte Google Maps -->
+<section id="carte" class="container py-5 text-center">
+  <h2 class="fw-bold mb-4">📍 Notre Localisation</h2>
+  <div class="shadow rounded mx-auto" style="max-width: 700px;">
+    <iframe src="https://www.google.com/maps?q=kolda,sénégal&output=embed"
+      width="100%" height="300" style="border:0; border-radius:12px;" allowfullscreen loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<!-- 🔹 Footer -->
+<footer id="contact">
+  <div class="container">
+    <p><strong>AgroPro</strong> — Production Agricole Durable</p>
+    <p>📍 Route de Kolda, Tambacounda, Sénégal</p>
+    <p>📅 Lundi - Samedi | 8h00 - 18h00</p>
+    <p>📞 +221 78 287 58 37</p>
+    <a href="login.html" class="btn btn-warning mt-2">Espace Secrétaire</a>
+    <p class="text-muted mt-3">© 2025 AgroPro - Tous droits réservés.</p>
+    <button class="btn btn-danger mt-2" onclick="logout()">Déconnexion</button>
+
+<script>
+function logout() {
+  sessionStorage.removeItem("clientLoggedIn");
+  window.location.href = "login.html";
+}
+</script>
+
+  </div>
+</footer>
+
+<!-- 🔹 Bouton WhatsApp -->
+<a href="https://wa.me/221782875837" class="whatsapp-btn" target="_blank" title="Discuter sur WhatsApp">💬</a>
+
+<!-- 🔹 Bouton Retour en haut -->
+<button id="backToTop">⬆️</button>
+
+<!-- 🔹 Scripts -->
+<script>
+  // Apparition sections
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('section').forEach(sec => observer.observe(sec));
+
+  // Navbar dynamique + retour haut
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+    document.getElementById('backToTop').style.display = window.scrollY > 300 ? 'flex' : 'none';
+  });
+  document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+
+<!-- ✅ Script pour envoyer les données du formulaire au backend -->
+<script>
+document.getElementById('formEmploi').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const data = {
+    nom: document.getElementById('nom').value,
+    email: document.getElementById('email').value,
+    telephone: document.getElementById('tel').value,
+    poste: document.getElementById('poste').value,
+    motivation: document.getElementById('motivation').value
+  };
+
+  try {
+    const response = await fetch('http://localhost:5000/api/emploi/ajouter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    alert(result.message || "✅ Votre demande a été envoyée avec succès !");
+    e.target.reset();
+  } catch (error) {
+    alert("❌ Erreur de connexion au serveur !");
+    console.error(error);
+  }
+});
+</script>
+<script>
+if (!sessionStorage.getItem("clientLoggedIn")) {
+    window.location.href = "login.html";
+}
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

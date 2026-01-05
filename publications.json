@@ -1,0 +1,27 @@
+[
+  {
+    "titre": "Campagne de recrutement agricole 2025",
+    "auteur": "AgroPro Sénégal",
+    "contenu": "AgroPro lance une grande campagne de recrutement pour les jeunes agriculteurs.",
+    "image": "https://images.unsplash.com/photo-1501004318641-b39e6451bec6",
+    "type": "Campagne de Recrutement",
+    "date": "10 Mars 2025"
+  },
+  {
+    "titre": "Formation en agriculture durable",
+    "auteur": "AgroPro",
+    "contenu": "Une formation gratuite sur l’agriculture durable est lancée à Kolda.",
+    "image": "https://images.unsplash.com/photo-1524593119771-d6a2e2f1c32b",
+    "type": "Annonce Générale",
+    "date": "5 Mars 2025"
+  },
+  
+  {
+    "titre": "Lancement du programme de microcrédit agricole",
+    "auteur": "AgroPro Sénégal",
+    "contenu": "AgroPro Sénégal lance un programme de microcrédit pour soutenir les petits agriculteurs.",
+    "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb",
+    "type": "Annonce Générale",
+    "date": "22 Janvier 2025"
+  }
+]

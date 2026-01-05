@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membres | AgroPro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #09f04e;
+      color: #333;
+    }
+
+    header {
+      background: #ffcc00;
+      padding: 15px 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 24px;
+    }
+
+    /* --- Style des cartes horizontales --- */
+    .member-card {
+      display: flex;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 240px;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    /* Partie gauche : image */
+    .member-image {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .member-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .member-card:hover .member-image img {
+      transform: scale(1.1);
+    }
+
+    /* Partie droite : infos */
+    .member-info {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: left;
+      border-left: 4px solid #ffcc00;
+    }
+
+    .member-info h5 {
+      font-weight: 700;
+      color: #e67e22;
+      margin-bottom: 8px;
+    }
+
+    .member-info p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: "Brush Script MT", cursive;
+      font-size: 20px;
+      color: #444;
+      margin-top: 5px;
+    }
+
+    footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 30px;
+      margin-top: 50px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: #000;
+      color: #ffcc00;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .back-btn:hover {
+      background: #ffcc00;
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .member-card {
+        flex-direction: column;
+        height: auto;
+      }
+      .member-image, .member-info {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 HEADER -->
+  <header>
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="logo">AgroPro</div>
+       <a href="index.html" class="nav-link">Accueil</a> 
+    </div>
+  </header>
+
+  <!-- 🔹 SECTION MEMBRES -->
+  <section class="container my-5">
+    <h2 class="text-center fw-bold mb-4">👥 Notre Équipe  AgroPro</h2>
+    <div class="row g-4">
+
+      <!-- Exemple carte membre horizontale -->
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+            <img src="image/nelson.jpg" alt="Nelson Balde">
+          </div>
+          <div class="member-info">
+            <h5>Nelson Balde</h5>
+            <p>Développeur Web & Mobile passionné par la création d’expériences modernes et performantes.</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">Nelson ✍️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+            <img src="image/binush.jpg" alt="BINUSH Goudiaby">
+          </div>
+          <div class="member-info">
+            <h5>BINUSH Goudiaby</h5>
+            <p>Responsable marketing digital, spécialiste des stratégies de visibilité et engagement clients.</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">Binush ❤️</div>
+          </div>
+        </div>
+      </div>
+       
+       <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+            <img src="image/marieme.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>Marieme Ba</h5>
+            <p>3. Développeuse Front-end  HTML, CSS  Structure des pages.</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">marieme ✍️</div>
+          </div>
+        </div>
+      </div>
+
+     <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/Amy Diop.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>AMY DIOP</h5>
+            <p>  Community manager Gère WhatsApp, Facebook, Instagram <br> Répond aux clients  </p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">AMY ✍️</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/kadiata.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>Kadiata Balde</h5>
+            <p>Développeuse Front-end   HTML, CSS  Structure des pages.</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">kadiata ✍️</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/awa.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>AWA DRAME</h5>
+            <p> Responsable administratif & financier	, Budget	Partenariats ,	Organisation légale de l’entreprise</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">AWA ✍️</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/aida.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>AIDA FAYE</h5>
+            <p> Designer UI/UX 	Design du site	Couleurs, logo, expérience utilisateur</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">AIDA ✍️</div>
+          </div>
+        </div>
+      </div>
+      <br>
+
+      <div>
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/fama.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>FAMA AWA CISSE</h5>
+            <p> Gestionnaire multimédia :	Images, vidéos	Optimisation visuelle du site</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">FAMA AWA ✍️</div>
+          </div>
+        </div>
+      </div>
+      <br>
+
+       </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/khady.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>KHADY DIA</h5>
+            <p> Designer UI/UX 	Design du site	Couleurs, logo, expérience utilisateur</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">KHADY ✍️</div>
+          </div>
+        </div>
+      </div>
+       <br><br><br>
+       
+
+       </div>
+      <div class="col-lg-6 col-md-12">
+        <div class="member-card">
+          <div class="member-image">
+          <img src="image/anta.jpeg" alt="">
+          </div>
+          <div class="member-info">
+            <h5>ANTA NDIOGOU</h5>
+            <p> Développeur Front-end JavaScript	Animations et interactivité</p>
+            <small class="text-muted">AgroPro</small>
+            <div class="signature">ANTA ✍️</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🔁 Duplique jusqu’à 15 membres -->
+    </div>
+  </section>
+
+  <footer>
+    © AgroPro — Tous droits réservés 🍔
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
